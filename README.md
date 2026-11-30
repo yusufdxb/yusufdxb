@@ -85,7 +85,7 @@ A connected body of work turning a stock quadruped into something that learns, n
 | Project | What it does | Status |
 |---|---|---|
 | **[come-here](https://github.com/yusufdxb/go2-come-here)** | Hears "come here," localizes the voice, turns, finds the person, and walks to them. Audio-visual approach in one loop. | full recall loop live on the GO2 |
-| **[go2-phoenix](https://github.com/yusufdxb/go2-phoenix)** | Parity-gated sim-to-real locomotion: an Isaac Lab policy deployed through an ONNX parity gate and a fail-closed ROS 2 safety layer. | stands and walks on the GO2; joint-friction tracking gap measured |
+| **[go2-phoenix](https://github.com/yusufdxb/go2-phoenix)** | Sim-to-real locomotion with an ONNX parity gate: an Isaac Lab policy deployed through the gate and a fail-closed ROS 2 safety layer. | stands on the GO2; walks with a measured joint-friction tracking gap |
 | **[riskgraph-go2](https://github.com/yusufdxb/riskgraph-go2)** | Persistent route-risk memory: the robot remembers where things went wrong and scores safer paths through an explainable Nav2 overlay. | validated offline: 157 pytest tests |
 | **[go2-semantic-nav](https://github.com/yusufdxb/go2-semantic-nav)** | Open-vocab 3D semantic scene graph feeding a language-grounded Nav2 overlay on a Jetson. | evaluated on the workstation: 68 ms pipeline |
 | **[go2-audio](https://github.com/yusufdxb/go2-audio)** | Real microphone audio off a GO2 over WebRTC, because the DDS `/audiosender` topic is broken. | |
@@ -101,7 +101,7 @@ The infrastructure under the autonomy: it detects when a robot is heading into a
 
 | Project | What it does | Status |
 |---|---|---|
-| **[helix](https://github.com/yusufdxb/helix)** · [demo](https://youtu.be/PbKXB91-NSY) | Sense, diagnose, recover, explain. Fault handling for a live ROS 2 graph. | on the GO2, 8 on-robot trials |
+| **[helix](https://github.com/yusufdxb/helix)** · [demo](https://youtu.be/PbKXB91-NSY) | Sense, diagnose, recover, explain. Fault handling for a live ROS 2 graph. | on the GO2, 8 bounded on-robot trials |
 | **[BlackBoxRS](https://github.com/yusufdxb/BlackBoxRS)** | Flight recorder and post-failure forensics: one command turns a recorded failure into an incident bundle with a timeline, evidence links, and an adoptable prevention rule. | 547 tests; validated on recorded GO2 bags |
 | **[policy-health-monitor](https://github.com/yusufdxb/policy-health-monitor)** | Runtime health monitor for learned policies: reads a policy's internals and the robot's own health signals and arbitrates them into one status with a safe-fallback layer. All C++. | onboard GO2, shadow mode: induced faults reach STOP 5/5, 0 false alarms in 5 min |
 | **[LabLink](https://github.com/yusufdxb/lablink)** | Finds lab machines and robots by name instead of by IP: a Rust daemon, CLI and desktop app that pin SSH host-key identity, run health checks, and give every device a GREEN / YELLOW / RED / GRAY status. Robots reached through their onboard computer (the GO2 via its Jetson). | 0.4.2 public beta (Linux), in daily use in CARES lab |
