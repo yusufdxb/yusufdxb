@@ -32,7 +32,7 @@ I work across the stack: C++ control loops, Python perception and RL, ROS 2 arch
 
 Real-robot assistive autonomy on the Unitree GO2. Someone says *"come here"* from outside the camera's field of view and the robot has to solve the whole problem, onboard the Jetson: **hear the caller, localize them, turn, visually acquire them, approach, stop, sit.** The ReSpeaker array's firmware DOA register gives the bearing (software SRP-PHAT failed on the mounted array, a documented finding), a bounded whole-token Whisper matcher gates the wake so ordinary lab talk does not trigger it, the turn closes on `/utlidar/robot_odom` yaw, then YOLO11n takes over for acquisition, alignment, approach, and a bounding-box stop at 75% of frame height.
 
-Two end-to-end on-robot trials on the GO2 in September 2026, one of them a blind trial (2026-09-15) with the caller's position undisclosed; that one documented trial reached the seated state about 12.8 s after wake detection. The stack can be launched through a systemd unit on the Jetson, and it refuses to arm unless the robot is already standing.
+Seven end-to-end on-robot trials on the GO2 from 2026-09-14 to 2026-09-23: four reached the seated state, two ended in `acquire_timeout`, and one completed the approach without a captured sit log. One of the successes was a blind trial (2026-09-15) with the caller's position undisclosed; that one documented trial reached the seated state about 12.8 s after wake detection. The stack can be launched through a systemd unit on the Jetson, and it refuses to arm unless the robot is already standing.
 
 `ROS 2 Humble` `ReSpeaker 4-Mic Array` `Whisper ASR` `YOLO11n` `systemd` `Jetson Orin NX` `Unitree GO2`
 
