@@ -71,7 +71,7 @@ The key design choice is what commands motion. A **safety envelope is the only p
 [![Repo](https://img.shields.io/badge/GitHub-GO2--seeing--eye--dog-181717?style=flat&logo=github)](https://github.com/yusufdxb/GO2-seeing-eye-dog)
 ![Status](https://img.shields.io/badge/Status-Active_Research-orange?style=flat)
 
-A guide dog has to be summonable. If the handler puts the harness down, sits on a bench, and then wants the robot back, the robot finds them by voice, not by an app or a joystick. This repository closes the **recall** half of that interaction on real hardware: a four-channel mic array gives a GCC-PHAT bearing, Whisper parses the command, YOLOv8 plus depth back-projection gives 3D person poses, and a fused audio-visual score must hold across five consecutive frames before the target locks and publishes a Nav2 goal.
+A guide dog has to be summonable. If the handler puts the harness down, sits on a bench, and then wants the robot back, the robot finds them by voice, not by an app or a joystick. This repository implements the **recall** half of that interaction as a ROS 2 stack for the GO2, validated by unit tests on the workstation: a four-channel mic array gives a GCC-PHAT bearing, Whisper parses the command, YOLOv8 plus depth back-projection gives 3D person poses, and a fused audio-visual score must hold across five consecutive frames before the target locks and publishes a Nav2 goal.
 
 `ROS 2 Humble` `GCC-PHAT` `Whisper ASR` `YOLOv8` `RealSense D435i` `Nav2` `C++ Lifecycle Node`
 
@@ -114,7 +114,7 @@ The infrastructure under the autonomy: it detects when a robot is heading into a
 |---|---|---|
 | **[supercombo-blindspot](https://github.com/yusufdxb/supercombo-blindspot)** · [demo](https://youtu.be/tnM18XGbNMY) | Does a production L2 driving model know when it is blind? | [writeup](https://yusufdxb.github.io/papers/silent-collapse-distribution-shift-teardown.pdf) published |
 | **[av2-city-shift](https://github.com/yusufdxb/av2-city-shift)** · [demo](https://youtu.be/X_JOo6AltDY) | Does a trajectory predictor know when it is in a new city, and does its error reach the car's driving? Pre-registered, closed loop, TensorRT. | stages 1 to 4 complete, audited |
-| **[openvocab-tsdf](https://github.com/yusufdxb/openvocab-tsdf)** | GPU-accelerated open-vocabulary 3D mapping: build a TSDF and query it in natural language. | live RGB-D mapping end-to-end |
+| **[openvocab-tsdf](https://github.com/yusufdxb/openvocab-tsdf)** | GPU-accelerated open-vocabulary 3D mapping: build a TSDF and query it in natural language. | evaluated on Replica scenes and a Gazebo-simulated GO2 bag |
 | **[physx-newton-bench](https://github.com/yusufdxb/physx-newton-bench)** | PhysX vs Newton/MJWarp in Isaac Lab: throughput scaling, per-process VRAM, 10-seed learning curves. | published |
 | **[inspectnet-cx](https://github.com/yusufdxb/inspectnet-cx)** | Reproducible industrial anomaly-inspection scaffold on an MVTec AD baseline. | 80 tests, CPU-only parity |
 
