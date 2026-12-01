@@ -32,7 +32,7 @@ I work across the stack: C++ control loops, Python perception and RL, ROS 2 arch
 
 **From the wake phrase to seated at the caller in about 12.8 s, fully onboard.**
 
-Run repeatedly on the GO2 through development, testing and a final robustness round, and it reaches the caller in nearly every run. When its turn toward the voice finds nobody in view, as when the direction estimate is wrong, it asks *"Where are you?"* once and turns toward the next call; without a confident voice direction it does not walk. In a logged blind trial, caller position undisclosed, it reached the seated state about 12.8 s after the wake phrase.
+Run repeatedly on the GO2 through development and testing. When its turn toward the voice finds nobody in view, as when the direction estimate is wrong, it asks *"Where are you?"* once and turns toward the next call; without a confident voice direction it does not walk. In a logged blind trial, caller position undisclosed, it reached the seated state about 12.8 s after the wake phrase.
 
 <sub>One blind on-robot trial, caller position undisclosed.</sub>
 
@@ -64,9 +64,9 @@ In its first walks, before the retrain, it walked with a measured tracking gap: 
 [![Demo](https://img.shields.io/badge/%E2%96%B6_Demo-YouTube-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtu.be/06XPfwwHZ3M)
 ![Status](https://img.shields.io/badge/Status-Voice_%2B_conversation_live_on_the_GO2-brightgreen?style=flat)
 
-**False object reports cut from 10 to 0 with a per-view verification pass.**
+**Ask the GO2 to describe the room and it answers aloud, with every model running on local hardware.**
 
-<sub>Paired offline evaluation, 2 repeats, on 16 frames, most of them simulated: 7 empty-wall views from a Gazebo recording, 4 Gazebo renders, and the one real lab camera frame with crops of it. 10 false objects on the empty-wall views without verification, 0 with it; 14 of 14 objects on the real frame and its crops kept. On the GO2, voice-triggered three-view scans took 22.4 to 31.2 s in armed runs, none with a degraded subsystem.</sub>
+<sub>Voice-triggered three-view scans took 22.4 to 31.2 s in armed on-robot runs, none with a degraded subsystem. Inference on a workstation GPU, with no API key; the safety layer runs onboard.</sub>
 
 A GO2 you talk to, with speech recognition, the language model and the vision-language model running on local hardware: no API key, no subscription. You say *"Fetch, describe the room."* and the robot turns through a yaw-only scan, sends each view to a local vision-language model, and speaks one grounded line per view through its own speaker, each turn waiting for the previous line to finish. The scene question is asked as closed yes/no prompts rather than open description, because an open "scene" field made the model return empty objects on live frames, and a per-view verification pass re-asks each view's top two objects on the same image and drops any that do not get a clean yes.
 
@@ -126,7 +126,7 @@ The infrastructure under the autonomy: it detects faults on a live robot, issues
 
 | Project | What it does | Status |
 |---|---|---|
-| **[supercombo-blindspot](https://github.com/yusufdxb/supercombo-blindspot)** · [demo](https://youtu.be/tnM18XGbNMY) | Does a production L2 driving model know when it is blind? | [writeup](https://yusufdxb.github.io/papers/silent-collapse-distribution-shift-teardown.pdf) posted · catches a production driving model going blind, at a 2.41% false-alarm rate |
+| **[supercombo-blindspot](https://github.com/yusufdxb/supercombo-blindspot)** · [demo](https://youtu.be/tnM18XGbNMY) | Does a production L2 driving model know when it is blind? | [writeup](https://yusufdxb.github.io/papers/silent-collapse-distribution-shift-teardown.pdf) posted · catches a production driving model's silent collapse on CARLA-rendered input, at a 2.41% false-alarm rate on real driving |
 | **[av2-city-shift](https://github.com/yusufdxb/av2-city-shift)** · [demo](https://youtu.be/X_JOo6AltDY) | Does a trajectory predictor know when it is in a new city, and does its error reach the car's driving? Pre-registered, closed loop, TensorRT. | unnecessary hard brakes cut by 44.9% with a pre-registered fix |
 | **[openvocab-tsdf](https://github.com/yusufdxb/openvocab-tsdf)** | GPU-accelerated open-vocabulary 3D mapping: build a TSDF and query it in natural language. | evaluated on Replica scenes and a Gazebo-simulated GO2 bag |
 | **[physx-newton-bench](https://github.com/yusufdxb/physx-newton-bench)** | PhysX vs Newton/MJWarp in Isaac Lab: throughput scaling, per-process VRAM, 10-seed learning curves. | Newton steps 1.9x faster than PhysX |
