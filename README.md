@@ -54,7 +54,7 @@ The stack can be launched through a systemd unit on the Jetson, and it refuses t
 
 The learned-control layer under the GO2 autonomy work: closed-loop sim-to-real learning for locomotion. A policy trains on 8,192 simulated GO2s in Isaac Lab, exports to ONNX through a **torch/onnxruntime parity gate** that refuses to ship a checkpoint whose deploy-time numerics drift outside tolerance, then runs behind a **fail-closed** ROS 2 safety layer with a shared slew cap. On the real robot the policy holds the stand and takes its first untethered steps on a free floor, between a scripted get-up and a scripted sit. It passed every live stand gate at zero command (2 s, 5 s and three 10 s windows, body tilt under 0.09 rad, no safety-layer interventions).
 
-Before the retrain it walked with a measured tracking gap: about 60% of the commanded forward distance and 20% of the commanded turn, against 89% and 76% for the same profile in MuJoCo. An active probe on the hung robot measured 0.17-0.96 N m of static joint friction that the training simulator never modelled, and replaying the walk in MuJoCo at 1.25-1.5x the measured values matches the robot.
+In its first walks, before the retrain, it walked with a measured tracking gap: about 60% of the commanded forward distance and 20% of the commanded turn, against 89% and 76% for the same profile in MuJoCo. An active probe on the hung robot measured 0.17-0.96 N m of static joint friction that the training simulator never modelled, and replaying the walk in MuJoCo at 1.25-1.5x the measured values matches the robot.
 
 `Isaac Lab` `PPO` `ONNX` `ROS 2` `Sim-to-Real` `Unitree GO2`
 
@@ -66,11 +66,11 @@ Before the retrain it walked with a measured tracking gap: about 60% of the comm
 
 **False object reports cut from 10 to 0 with a per-view verification pass.**
 
-<sub>Paired offline evaluation on 16 recorded frames, 2 repeats: 10 false objects on the 7 empty-wall frames without verification, 0 with it, and 14 of 14 objects on the real lab frames kept. On the GO2, voice-triggered three-view scans took 22.4 to 31.2 s in armed runs, none with a degraded subsystem.</sub>
+<sub>Paired offline evaluation, 2 repeats, on 16 frames, most of them simulated: 7 empty-wall views from a Gazebo recording, 4 Gazebo renders, and the one real lab camera frame with crops of it. 10 false objects on the empty-wall views without verification, 0 with it; 14 of 14 objects on the real frame and its crops kept. On the GO2, voice-triggered three-view scans took 22.4 to 31.2 s in armed runs, none with a degraded subsystem.</sub>
 
 A GO2 you talk to, with speech recognition, the language model and the vision-language model running on local hardware: no API key, no subscription. You say *"Fetch, describe the room."* and the robot turns through a yaw-only scan, sends each view to a local vision-language model, and speaks one grounded line per view through its own speaker, each turn waiting for the previous line to finish. The scene question is asked as closed yes/no prompts rather than open description, because an open "scene" field made the model return empty objects on live frames, and a per-view verification pass re-asks each view's top two objects on the same image and drops any that do not get a clean yes.
 
-It also holds a conversation. Weather, the time, small talk and follow-up questions (no wake word needed for 8 s after a reply) are answered from the robot's speaker, most in under 2.5 s, across armed on-robot trials on the GO2. A chat reply can never call a tool, so small talk never moves the robot.
+It also holds a conversation. Weather, the time, small talk and follow-up questions (no wake word needed for 8 s after a reply) are answered from the robot's speaker, most in under 2.5 s, across on-robot trials on the GO2. A chat reply can never call a tool, so small talk never moves the robot.
 
 The key design choice is what commands motion. A **safety envelope is the only publisher on `/cmd_vel`**: the language layer proposes, the envelope disposes, and a wireless deadman on the remote's L1 gates motion by default. Spoken stop is off by default, because *"did you stop?"* once halted the robot mid-conversation; the handheld remote, a stick takeover and the envelope are the halt paths. Room scans run voice-triggered on the real GO2 with no degraded subsystems.
 
@@ -101,7 +101,7 @@ A connected body of work turning a stock quadruped into something that learns, n
 | **[come-here](https://github.com/yusufdxb/go2-come-here)** | Hears "come here," localizes the voice, turns, finds the person, and walks to them. Audio-visual approach in one loop. | wake phrase to seated at the caller in about 12.8 s, fully onboard |
 | **[go2-phoenix](https://github.com/yusufdxb/go2-phoenix)** | Sim-to-real locomotion with an ONNX parity gate: an Isaac Lab policy deployed through the gate and a fail-closed ROS 2 safety layer. | walking error cut from 32% to under 1% on the real robot |
 | **[riskgraph-go2](https://github.com/yusufdxb/riskgraph-go2)** | Persistent route-risk memory: the robot remembers where things went wrong and scores safer paths through an explainable Nav2 overlay. | offline route-risk scoring, unit-tested |
-| **[go2-semantic-nav](https://github.com/yusufdxb/go2-semantic-nav)** | Open-vocab 3D semantic scene graph feeding a language-grounded Nav2 overlay on a Jetson. | 68 ms end-to-end pipeline on a workstation GPU |
+| **[go2-semantic-nav](https://github.com/yusufdxb/go2-semantic-nav)** | Open-vocab 3D semantic scene graph feeding a language-grounded Nav2 overlay, targeting a Jetson. | 68 ms end-to-end pipeline on a workstation GPU |
 | **[go2-audio](https://github.com/yusufdxb/go2-audio)** | Real microphone audio off a GO2 over WebRTC, because the DDS `/audiosender` topic is broken. | |
 | **[go2_omniverse](https://github.com/yusufdxb/go2_omniverse)** | Isaac Sim 5.0 / ROS 2 Jazzy port plus an IMU-driven digital-twin mode mirroring a real GO2. | port merged upstream (#84) |
 | **[ros2-go2-nav2-yolo](https://github.com/yusufdxb/ros2-go2-nav2-yolo)** | Full Gazebo autonomy stack (Nav2 + SLAM Toolbox + CHAMP), a YOLOv8 detector for the real camera, and the non-obvious DDS/TF/SLAM integration bugs documented and fixed. | |
