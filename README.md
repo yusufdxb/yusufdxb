@@ -37,7 +37,7 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 
 ### go2-phoenix
 
-**Walking error cut from 32% to under 1% on the real robot.** Commanded 1.20 m, the original policy walked 0.81 m on average; after I measured the joint friction the simulator was missing and retrained with it, the robot walked 1.19 m. Preregistered on-robot trial: four walks per policy on one free floor, balanced order, tape-measured, exact permutation p = 0.029.
+**Walking error cut from 32% to under 1% on the real robot.** Commanded 1.20 m, the original policy walked 0.81 m on average; after I measured the joint friction the simulator was missing and retrained with it, the robot walked 1.19 m. The plan was written two days before the walks and published after them: four walks per policy on one free floor, balanced order, tape-measured, exact permutation p = 0.029.
 
 [![Repo](https://img.shields.io/badge/GitHub-go2--phoenix-181717?style=flat&logo=github)](https://github.com/yusufdxb/go2-phoenix)
 [![Demo](https://img.shields.io/badge/%E2%96%B6_Demo-YouTube-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtu.be/eCzeuW2WKgY)
