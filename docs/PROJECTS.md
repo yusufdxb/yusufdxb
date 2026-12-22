@@ -28,7 +28,7 @@ The stack can be launched through a systemd unit on the Jetson, and it refuses t
 
 ### go2-phoenix
 
-Links: [repo](https://github.com/yusufdxb/go2-phoenix). Status: Walking on the GO2.
+Links: [repo](https://github.com/yusufdxb/go2-phoenix), [demo](https://youtu.be/eCzeuW2WKgY) (original policy). Status: Walking on the GO2.
 
 **From 68% to 99% of the commanded distance on the real robot.** Commanded 1.20 m. The original policy walked 0.81 m on average. I measured joint friction on the robot that the simulator lacked, and fine-tuned with friction in training: that policy walked 1.19 m. No arm was fine-tuned without friction, so the trial does not isolate its effect.
 

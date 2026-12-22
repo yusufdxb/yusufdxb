@@ -29,9 +29,10 @@ I work on physical robots: learned control, embedded real-time systems, and the 
 
 ### go2-phoenix
 
-**From 68% to 99% of the commanded distance on the real robot.** Told to walk 1.20 m, the original policy covered 0.81 m on average. I measured joint friction on the robot that the simulator lacked, and fine-tuned with friction in training: that policy covered 1.19 m. The plan was written two days before the walks and published after them: four walks per policy on one free floor, balanced order, tape-measured, exact permutation p = 0.029. No arm was fine-tuned without friction, so the trial does not isolate its effect.
+**From 68% to 99% of the commanded distance on the real robot.** Told to walk 1.20 m, the original policy covered 0.81 m on average. I measured joint friction on the robot that the simulator lacked, and fine-tuned with friction in training: that policy covered 1.19 m. The plan was written two days before the walks and published after them: four walks per policy on one free floor, balanced order, tape-measured, exact permutation p = 0.029. No arm was fine-tuned without friction, so the trial does not isolate its effect. The video shows the original policy.
 
 [![Repo](https://img.shields.io/badge/GitHub-go2--phoenix-181717?style=flat&logo=github)](https://github.com/yusufdxb/go2-phoenix)
+[![Demo](https://img.shields.io/badge/%E2%96%B6_Demo-YouTube-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtu.be/eCzeuW2WKgY)
 
 ### kestrel-rt
 
