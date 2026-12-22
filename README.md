@@ -20,8 +20,6 @@ I work on physical robots: learned control, embedded real-time systems, and the 
 
 ### standup-rl
 
-<a href="https://youtube.com/shorts/btpTydog7Jg"><img src="assets/readme/standup-rl-demo.jpg" width="560" alt="Video of the physical robot: tipped over on a table, then standing up on its own"></a>
-
 **A 101 g robot that rights itself with a reinforcement-learning policy running entirely on an ESP32-C3.** Tipped over by hand, the physical robot recovered 15 of 15 falls in one continuous 300 s session and 49 of 50 random-direction falls in a campaign (one robot, one operator, on-board logs). The 8-bit policy reads one IMU and takes 2 ms per step on a chip with no FPU. In simulation only, it recovers 92.3% of registered starts against 84.5% for a script I tuned; the simulator is not validated against the robot.
 
 [![Repo](https://img.shields.io/badge/GitHub-standup--rl-181717?style=flat&logo=github)](https://github.com/yusufdxb/standup-rl)
@@ -63,7 +61,7 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 
 ## Behaviors on the Unitree GO2
 
-### come-here <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yusufdxb/yusufdxb/main/assets/readme/icon-dark.webp"><img height="40" align="right" src="https://raw.githubusercontent.com/yusufdxb/yusufdxb/main/assets/readme/icon-light.webp" alt="Unitree GO2"></picture>
+### come-here
 
 **From the wake phrase to seated at the caller in about 12.8 s, fully onboard.** Run repeatedly on the GO2 through development and testing; the time is from one logged blind trial, caller position undisclosed. Without a confident voice direction it does not walk, and person detection carries no identity, so the robot approaches the person it detects, who may not be the caller.
 
@@ -113,9 +111,26 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 | **[TicTacToe-3link-robot](https://github.com/yusufdxb/TicTacToe-3link-robot)** | 3-DOF arm drawing X's and O's with closed-form IK against a Minimax AI | |
 | **[EcoSort-bin](https://github.com/yusufdxb/EcoSort-bin)** | Arduino sensor fusion (weight, color, IR, ultrasonic) that sorts waste | |
 
-## Tools
+## Tech stack
 
-C++, C, Python, Rust · ROS 2, Isaac Lab, MuJoCo · PyTorch, ONNX, TensorRT, CUDA · Cortex-M4F, ESP32, Jetson · Docker, GitHub Actions
+<p align="center">
+  <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" />
+  <img src="https://img.shields.io/badge/ROS_2-22314E?style=for-the-badge&logo=ros&logoColor=white" />
+  <img src="https://img.shields.io/badge/Isaac_Lab-76B900?style=for-the-badge&logo=nvidia&logoColor=white" />
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" />
+  <img src="https://img.shields.io/badge/ONNX-005CED?style=for-the-badge&logo=onnx&logoColor=white" />
+  <img src="https://img.shields.io/badge/TensorRT-76B900?style=for-the-badge&logo=nvidia&logoColor=white" />
+  <img src="https://img.shields.io/badge/CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white" />
+  <img src="https://img.shields.io/badge/MuJoCo-1F2937?style=for-the-badge&logoColor=white" />
+  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
+  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" />
+  <img src="https://img.shields.io/badge/Qt-41CD52?style=for-the-badge&logo=qt&logoColor=white" />
+  <img src="https://img.shields.io/badge/Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white" />
+  <img src="https://img.shields.io/badge/NVIDIA_Jetson-76B900?style=for-the-badge&logo=nvidia&logoColor=white" />
+</p>
 
 Longer project descriptions, status notes and the full technology list are in [docs/PROJECTS.md](docs/PROJECTS.md).
 
