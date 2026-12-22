@@ -2,7 +2,7 @@
 
 <h1>Yusuf Guenena</h1>
 
-<p>M.S. Robotics Engineering @ Wayne State University · Assistive autonomy on the Unitree GO2 · Runtime safety and recovery</p>
+<p>M.S. Robotics Engineering @ Wayne State University · Robotics · Embedded intelligence · Dependable autonomy · Runtime assurance</p>
 
 <p>
 <a href="mailto:yusuf.a.guenena@gmail.com"><img src="https://img.shields.io/badge/Email-yusuf.a.guenena%40gmail.com-EA4335?logo=gmail&logoColor=white" alt="Email"></a>
@@ -26,12 +26,14 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 
 ## Featured work
 
-### come-here <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yusufdxb/yusufdxb/main/assets/readme/icon-dark.webp"><img height="40" align="right" src="https://raw.githubusercontent.com/yusufdxb/yusufdxb/main/assets/readme/icon-light.webp" alt="Unitree GO2"></picture>
+### standup-rl
 
-**From the wake phrase to seated at the caller in about 12.8 s, fully onboard.** Run repeatedly on the GO2 through development and testing; the time is from one logged blind trial, caller position undisclosed. Without a confident voice direction it does not walk, and person detection carries no identity, so the robot approaches the person it detects, who may not be the caller.
+<a href="https://youtube.com/shorts/btpTydog7Jg"><img src="assets/readme/standup-rl-demo.jpg" width="560" alt="Video of the physical robot: tipped over on a table, then standing up on its own"></a>
 
-[![Repo](https://img.shields.io/badge/GitHub-come--here-181717?style=flat&logo=github)](https://github.com/yusufdxb/go2-come-here)
-[![Demo](https://img.shields.io/badge/%E2%96%B6_Demo-YouTube-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtu.be/Ky4fMO8ooio)
+**A 101 g robot that rights itself with a reinforcement-learning policy running entirely on an ESP32-C3.** Tipped over by hand, the physical robot recovered 15 of 15 falls in one continuous 300 s session and 49 of 50 random-direction falls in a campaign (one robot, one operator, on-board logs). The 8-bit policy reads one IMU and takes 2 ms per step on a chip with no FPU. In simulation only, it recovers 92.3% of registered starts against 84.5% for a script I tuned; the simulator is not validated against the robot.
+
+[![Repo](https://img.shields.io/badge/GitHub-standup--rl-181717?style=flat&logo=github)](https://github.com/yusufdxb/standup-rl)
+[![Demo](https://img.shields.io/badge/%E2%96%B6_Demo-YouTube-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtube.com/shorts/btpTydog7Jg)
 
 ### go2-phoenix
 
@@ -39,6 +41,28 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 
 [![Repo](https://img.shields.io/badge/GitHub-go2--phoenix-181717?style=flat&logo=github)](https://github.com/yusufdxb/go2-phoenix)
 [![Demo](https://img.shields.io/badge/%E2%96%B6_Demo-YouTube-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtu.be/eCzeuW2WKgY)
+
+### kestrel-rt
+
+**10.4 million control periods on the physical board, zero missed deadlines.** Measured in one 2.9 h soak at nominal load. A bare-metal Cortex-M4F runtime written from the reset vector up: scheduler, memory protection and fault recovery, with the ESP32-S3 network chip treated as untrusted. 17 of 17 injected faults were handled as specified. Response-time analysis is conditional on measured execution times, not on proven worst cases.
+
+[![Repo](https://img.shields.io/badge/GitHub-kestrel--rt-181717?style=flat&logo=github)](https://github.com/yusufdxb/kestrel-rt)
+[![Demo](https://img.shields.io/badge/%E2%96%B6_Demo-YouTube-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtu.be/AfcJQIyyuUY)
+
+### policy-health-monitor
+
+**A C++ watchdog that reads a learned policy's internals, run onboard the GO2 in advisory mode.** On a standing robot it flagged all 10 induced faults, five frozen policy states and five killed policy processes, with no false alarm in 6,001 healthy messages. Subtler faults are harder: on faults injected into recordings, the new detectors beat simple limits, but their false alarms depend on which sessions calibrate them.
+
+[![Repo](https://img.shields.io/badge/GitHub-policy--health--monitor-181717?style=flat&logo=github)](https://github.com/yusufdxb/policy-health-monitor)
+
+## Behaviors on the Unitree GO2
+
+### come-here <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yusufdxb/yusufdxb/main/assets/readme/icon-dark.webp"><img height="40" align="right" src="https://raw.githubusercontent.com/yusufdxb/yusufdxb/main/assets/readme/icon-light.webp" alt="Unitree GO2"></picture>
+
+**From the wake phrase to seated at the caller in about 12.8 s, fully onboard.** Run repeatedly on the GO2 through development and testing; the time is from one logged blind trial, caller position undisclosed. Without a confident voice direction it does not walk, and person detection carries no identity, so the robot approaches the person it detects, who may not be the caller.
+
+[![Repo](https://img.shields.io/badge/GitHub-come--here-181717?style=flat&logo=github)](https://github.com/yusufdxb/go2-come-here)
+[![Demo](https://img.shields.io/badge/%E2%96%B6_Demo-YouTube-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtu.be/Ky4fMO8ooio)
 
 ### FETCH (GuideDog-X)
 
@@ -76,13 +100,14 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 | **[supercombo-blindspot](https://github.com/yusufdxb/supercombo-blindspot)** · [demo](https://youtu.be/tnM18XGbNMY) | Whether a production L2 driving model knows when it is blind | [Writeup](https://yusufdxb.github.io/papers/silent-collapse-distribution-shift-teardown.pdf) posted |
 | **[av2-city-shift](https://github.com/yusufdxb/av2-city-shift)** · [demo](https://youtu.be/X_JOo6AltDY) | Whether a trajectory predictor's new-city error reaches the car's driving | Pre-registered, closed loop |
 | **[openvocab-tsdf](https://github.com/yusufdxb/openvocab-tsdf)** | GPU open-vocabulary 3D mapping: build a TSDF, query it in natural language | Replica, simulated GO2 bag |
-| **[physx-newton-bench](https://github.com/yusufdxb/physx-newton-bench)** | PhysX vs Newton in Isaac Lab: throughput, per-process VRAM, learning curves | Newton steps 1.9x faster |
+| **[physx-newton-bench](https://github.com/yusufdxb/physx-newton-bench)** | PhysX vs Newton training on matched GO2 configurations, 10 seeds per engine | PhysX learned faster at 300 iterations, simulation |
 | **[inspectnet-cx](https://github.com/yusufdxb/inspectnet-cx)** | Reproducible industrial anomaly-inspection scaffold on an MVTec AD baseline | Reproducible on CPU |
 
 ## Hardware and embedded
 
 | Project | What it does | Status |
 |---|---|---|
+| **[standup-rl](https://github.com/yusufdxb/standup-rl)** · [demo](https://youtube.com/shorts/btpTydog7Jg) | Self-righting two-servo robot, quantized RL policy onboard an ESP32-C3 | On the physical robot |
 | **[kestrel-rt](https://github.com/yusufdxb/kestrel-rt)** · [demo](https://youtu.be/AfcJQIyyuUY) | Bare-metal Cortex-M4F runtime, written from the reset vector up | On the physical board |
 | **[RADAR-Telepresence-Robot](https://github.com/yusufdxb/RADAR-Telepresence-Robot)** | Medical telepresence robot with live video and SpO₂ and heart-rate monitoring | Hardware prototype |
 | **[TicTacToe-3link-robot](https://github.com/yusufdxb/TicTacToe-3link-robot)** | 3-DOF arm drawing X's and O's with closed-form IK against a Minimax AI | |
