@@ -85,7 +85,7 @@ The infrastructure under the autonomy: it detects faults on a live robot, issues
 
 - **[helix](https://github.com/yusufdxb/helix)** · [demo](https://youtu.be/PbKXB91-NSY): Sense, diagnose, recover, explain. Fault handling for a live ROS 2 graph. Status: injected fault detected end to end in about 1.8 s on the live GO2 stack.
 - **[BlackBoxRS](https://github.com/yusufdxb/BlackBoxRS)**: Flight recorder and post-failure forensics: one command turns a recorded failure into an incident bundle with a timeline, evidence links, and an adoptable prevention rule. Status: turns a robot failure into a full incident report with one command; validated on a real GO2 recording.
-- **[policy-health-monitor](https://github.com/yusufdxb/policy-health-monitor)**: Runtime health monitor for learned policies: reads a policy's internals and the robot's own health signals and arbitrates them into one status with a safe-fallback layer. All C++. Status: 10 of 10 induced faults detected on the GO2, with zero false alarms.
+- **[policy-health-monitor](https://github.com/yusufdxb/policy-health-monitor)**: Runtime health monitor for learned policies: reads a policy's internals and the robot's own health signals and arbitrates them into one status with a safe-fallback layer. All C++. Status: 10 of 10 induced faults flagged on a standing GO2 (five frozen policy states, five killed processes), no false alarm in 6,001 messages; advisory only.
 - **[LabLink](https://github.com/yusufdxb/lablink)**: Finds lab machines and robots by name instead of by IP: a Rust daemon, CLI and desktop app that pin SSH host-key identity, run health checks, and give every device a GREEN / YELLOW / RED / GRAY status. Robots reached through their onboard computer (the GO2 via its Jetson). Status: 0.4.4 public beta (Linux), in daily use in CARES lab.
 
 ## Perception, Evaluation & 3D Scene Understanding
@@ -93,13 +93,14 @@ The infrastructure under the autonomy: it detects faults on a live robot, issues
 - **[supercombo-blindspot](https://github.com/yusufdxb/supercombo-blindspot)** · [demo](https://youtu.be/tnM18XGbNMY): Does a production L2 driving model know when it is blind? Status: [writeup](https://yusufdxb.github.io/papers/silent-collapse-distribution-shift-teardown.pdf) posted · catches a production driving model's silent collapse on CARLA-rendered input, at a 2.41% false-alarm rate on real driving.
 - **[av2-city-shift](https://github.com/yusufdxb/av2-city-shift)** · [demo](https://youtu.be/X_JOo6AltDY): Does a trajectory predictor know when it is in a new city, and does its error reach the car's driving? Pre-registered, closed loop, TensorRT. Status: unnecessary hard brakes cut by 44.9% with a pre-registered fix.
 - **[openvocab-tsdf](https://github.com/yusufdxb/openvocab-tsdf)**: GPU-accelerated open-vocabulary 3D mapping: build a TSDF and query it in natural language. Status: evaluated on Replica scenes and a Gazebo-simulated GO2 bag.
-- **[physx-newton-bench](https://github.com/yusufdxb/physx-newton-bench)**: PhysX vs Newton/MJWarp in Isaac Lab: throughput scaling, per-process VRAM, 10-seed learning curves. Status: Newton steps 1.9x faster than PhysX.
+- **[physx-newton-bench](https://github.com/yusufdxb/physx-newton-bench)**: PhysX vs Newton/MJWarp training in Isaac Lab on matched GO2 configurations, 10 seeds per engine. Status: PhysX reached higher training reward at 300 iterations (8.5, 95% interval 3.8 to 11.2), in simulation, before either had converged. Earlier throughput figures used each engine's stock configuration and are not matched.
 - **[inspectnet-cx](https://github.com/yusufdxb/inspectnet-cx)**: Reproducible industrial anomaly-inspection scaffold on an MVTec AD baseline. Status: reproducible on CPU.
 
 ## Hardware & Embedded
 
 Where I started, and still the most satisfying when it physically moves.
 
+- **[standup-rl](https://github.com/yusufdxb/standup-rl)** · [demo](https://youtube.com/shorts/btpTydog7Jg): A 101 g two-servo robot that rights itself with an 8-bit RL policy running entirely on an ESP32-C3. The physical robot recovered 15 of 15 falls in one continuous session and 49 of 50 random-direction falls in a campaign.
 - **[kestrel-rt](https://github.com/yusufdxb/kestrel-rt)** · [demo](https://youtu.be/AfcJQIyyuUY): Bare-metal Cortex-M4F runtime written from the reset vector up, with an ESP32-S3 network chip isolated behind a budgeted link. **10.4 million control periods, zero missed deadlines**, on the physical board.
 - **[RADAR-Telepresence-Robot](https://github.com/yusufdxb/RADAR-Telepresence-Robot)**: Medical telepresence robot: remote teleop, live video with pan-tilt, and real-time SpO₂ / heart-rate monitoring on the hardware prototype, with a Qt 6 operator console.
 - **[TicTacToe-3link-robot](https://github.com/yusufdxb/TicTacToe-3link-robot)**: A 3-DOF arm that computes closed-form IK to physically draw X's and O's while a Minimax AI plays optimally.
