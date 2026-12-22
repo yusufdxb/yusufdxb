@@ -51,7 +51,7 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 
 ### policy-health-monitor
 
-**A C++ watchdog that reads a learned policy's internals, run onboard the GO2 in advisory mode.** On a standing robot it flagged all 10 induced faults, five frozen policy states and five killed policy processes, with no false alarm in 6,001 healthy messages. Subtler faults are harder: on faults injected into recordings, the new detectors beat simple limits, but their false alarms depend on which sessions calibrate them.
+**A C++ watchdog that reads a learned policy's internals, run onboard the GO2 in advisory mode.** On a standing robot it flagged all 10 induced faults, five frozen policy states and five policies that stopped publishing, with no false alarm in 6,001 healthy messages. Subtler faults are harder: on faults injected into recordings, the new detectors beat simple limits, but their false alarms depend on which sessions calibrate them.
 
 [![Repo](https://img.shields.io/badge/GitHub-policy--health--monitor-181717?style=flat&logo=github)](https://github.com/yusufdxb/policy-health-monitor)
 
