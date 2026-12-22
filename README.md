@@ -14,15 +14,7 @@
 
 ---
 
-I build dependable autonomy for quadruped robots working around people: physical autonomy first, then the reliability systems needed to trust it. I work across the stack, from C++ control loops, Python perception and RL, and ROS 2 architecture to embedded firmware, and most of it runs on a Unitree GO2. Each repo below states where its results were validated: on the GO2, on recorded GO2 data, on a workstation, or in simulation.
-
-## Thesis
-
-My M.S. thesis builds MOSAIC GROOT for the GO2 and asks: when a robot keeps the repairs a language model makes to its behavior tree, does it improve with deployment, or does it degrade what already worked? A behavior tree selects and sequences every skill. A language model repairs the tree from the failure trace when a mission fails.
-
-In simulation, it solves 3x more unseen layouts than the LLM planner it replaces: 41 of 60 sealed layouts, against 13 for MOSAIC and 4 for the starting tree. 6 of 6 learning runs improved (3 to 16-40 of 100), MOSAIC 2 of 100. An early build of the tree executed sit, stand, walk forward and stop on the GO2. Later builds have been evaluated in simulation.
-
-The thesis also covers guiding a low-vision handler to a destination under a safety envelope that alone commands motion; [GO2-seeing-eye-dog](https://github.com/yusufdxb/GO2-seeing-eye-dog) implements its voice-recall half, validated by unit tests on a workstation.
+I work on physical robots: learned control, embedded real-time systems, and the monitoring that shows when to stop trusting them. Most of it runs on a Unitree GO2 or on hardware I built. Each project below says where its results were measured: on hardware, on recorded robot data, or in simulation.
 
 ## Featured work
 
@@ -37,14 +29,14 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 
 ### go2-phoenix
 
-**Walking error cut from 32% to under 1% on the real robot.** Commanded 1.20 m, the original policy walked 0.81 m on average; after I measured the joint friction the simulator was missing and retrained with it, the robot walked 1.19 m. The plan was written two days before the walks and published after them: four walks per policy on one free floor, balanced order, tape-measured, exact permutation p = 0.029.
+**From 68% to 99% of the commanded distance on the real robot.** Told to walk 1.20 m, the original policy covered 0.81 m on average. I measured joint friction on the robot that the simulator lacked, and fine-tuned with friction in training: that policy covered 1.19 m. The plan was written two days before the walks and published after them: four walks per policy on one free floor, balanced order, tape-measured, exact permutation p = 0.029. No arm was fine-tuned without friction, so the trial does not isolate its effect. The video shows the original policy.
 
 [![Repo](https://img.shields.io/badge/GitHub-go2--phoenix-181717?style=flat&logo=github)](https://github.com/yusufdxb/go2-phoenix)
 [![Demo](https://img.shields.io/badge/%E2%96%B6_Demo-YouTube-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtu.be/eCzeuW2WKgY)
 
 ### kestrel-rt
 
-**10.4 million control periods on the physical board, zero missed deadlines.** Measured in one 2.9 h soak at nominal load. A bare-metal Cortex-M4F runtime written from the reset vector up: scheduler, memory protection and fault recovery, with the ESP32-S3 network chip treated as untrusted. 17 of 17 injected faults were handled as specified. Response-time analysis is conditional on measured execution times, not on proven worst cases.
+**10.4 million control periods on the physical board, zero missed deadlines.** Measured in one 2.9 h soak at nominal load. A bare-metal Cortex-M4F runtime written from the reset vector up: scheduler, memory protection and fault recovery, with the ESP32-S3 network chip treated as untrusted. 17 of 17 injected faults were handled as specified. Response-time analysis is conditional on measured execution times, not on proven worst cases, and an untrusted task can still break the memory isolation through mutex objects ([known defect](https://github.com/yusufdxb/kestrel-rt/blob/main/docs/LIMITATIONS.md)).
 
 [![Repo](https://img.shields.io/badge/GitHub-kestrel--rt-181717?style=flat&logo=github)](https://github.com/yusufdxb/kestrel-rt)
 [![Demo](https://img.shields.io/badge/%E2%96%B6_Demo-YouTube-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtu.be/AfcJQIyyuUY)
@@ -54,6 +46,20 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 **A C++ watchdog that reads a learned policy's internals, run onboard the GO2 in advisory mode.** On a standing robot it flagged all 10 induced faults, five frozen policy states and five policies that stopped publishing, with no false alarm in 6,001 healthy messages. Subtler faults are harder: on faults injected into recordings, the new detectors beat simple limits, but their false alarms depend on which sessions calibrate them.
 
 [![Repo](https://img.shields.io/badge/GitHub-policy--health--monitor-181717?style=flat&logo=github)](https://github.com/yusufdxb/policy-health-monitor)
+
+## Merged upstream
+
+- **NVIDIA Isaac Lab** [#8175](https://github.com/isaac-sim/IsaacLab/pull/8175): fixes over-matching path patterns in the Newton backend, so a rigid-object collection resolves exactly the bodies it declares.
+- **NVIDIA Isaac Lab** [#8160](https://github.com/isaac-sim/IsaacLab/pull/8160): fixes scheduled sensors that returned stale data late in long episodes, caused by float32 clock rounding.
+- **go2_omniverse** [#84](https://github.com/abizovnuralem/go2_omniverse/pull/84): port to Isaac Sim 5.0 and ROS 2 Jazzy.
+
+## Thesis
+
+My M.S. thesis builds MOSAIC GROOT for the GO2 and asks: when a robot keeps the repairs a language model makes to its behavior tree, does it improve with deployment, or does it degrade what already worked? A behavior tree selects and sequences every skill. A language model repairs the tree from the failure trace when a mission fails.
+
+In simulation, it solves 3x more unseen layouts than the LLM planner it replaces: 41 of 60 sealed layouts, against 13 for MOSAIC and 4 for the starting tree. 6 of 6 learning runs improved (3 to 16-40 of 100), MOSAIC 2 of 100. An early build of the tree executed sit, stand, walk forward and stop on the GO2. Later builds have been evaluated in simulation.
+
+The thesis also covers guiding a low-vision handler to a destination under a safety envelope that alone commands motion; [GO2-seeing-eye-dog](https://github.com/yusufdxb/GO2-seeing-eye-dog) implements its voice-recall half, validated by unit tests on a workstation.
 
 ## Behaviors on the Unitree GO2
 
@@ -75,12 +81,9 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 
 | Project | What it does | Status |
 |---|---|---|
-| **[come-here](https://github.com/yusufdxb/go2-come-here)** | Hears "come here", turns to the voice, finds a person and walks over | Onboard the GO2 |
-| **[go2-phoenix](https://github.com/yusufdxb/go2-phoenix)** | Sim-to-real walking policy behind an ONNX parity gate and fail-closed safety | Walking on the GO2 |
 | **[riskgraph-go2](https://github.com/yusufdxb/riskgraph-go2)** | Route-risk memory that scores safer paths away from past failures | Offline, unit-tested |
 | **[go2-semantic-nav](https://github.com/yusufdxb/go2-semantic-nav)** | Open-vocab 3D scene graph feeding a language-grounded Nav2 overlay | 68 ms, workstation GPU |
 | **[go2-audio](https://github.com/yusufdxb/go2-audio)** | WebRTC mic audio off a GO2, as the DDS `/audiosender` topic is broken | |
-| **[go2_omniverse](https://github.com/yusufdxb/go2_omniverse)** | Isaac Sim 5.0 and ROS 2 Jazzy port with a digital-twin mode for a real GO2 | Port merged upstream (#84) |
 | **[ros2-go2-nav2-yolo](https://github.com/yusufdxb/ros2-go2-nav2-yolo)** | Gazebo autonomy stack (Nav2, SLAM Toolbox, CHAMP) with a YOLOv8 detector | |
 | **[go2-jetson-setup-guide](https://github.com/yusufdxb/go2-jetson-setup-guide)** | Bringing up a Jetson on a GO2: first boot, SSH, networking, ROS 2 | |
 
@@ -88,9 +91,8 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 
 | Project | What it does | Status |
 |---|---|---|
-| **[helix](https://github.com/yusufdxb/helix)** · [demo](https://youtu.be/PbKXB91-NSY) | Detects faults in a ROS 2 graph, decides by fixed rules and requests a stop | Ran on the GO2; stop not connected |
+| **[helix](https://github.com/yusufdxb/helix)** · [animated demo](https://youtu.be/PbKXB91-NSY) | Detects faults in a ROS 2 graph, decides by fixed rules and requests a stop | Ran on the GO2; stop not connected |
 | **[BlackBoxRS](https://github.com/yusufdxb/BlackBoxRS)** | One-command incident bundle from a recorded robot failure | Validated on GO2 recording |
-| **[policy-health-monitor](https://github.com/yusufdxb/policy-health-monitor)** | C++ health monitor that reads a learned policy's internals | Onboard the GO2, advisory |
 | **[LabLink](https://github.com/yusufdxb/lablink)** | Finds lab machines and robots by name, with pinned SSH host-key identity | Linux beta, daily use |
 
 ## Perception and evaluation
@@ -107,32 +109,13 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 
 | Project | What it does | Status |
 |---|---|---|
-| **[standup-rl](https://github.com/yusufdxb/standup-rl)** · [demo](https://youtube.com/shorts/btpTydog7Jg) | Self-righting two-servo robot, quantized RL policy onboard an ESP32-C3 | On the physical robot |
-| **[kestrel-rt](https://github.com/yusufdxb/kestrel-rt)** · [demo](https://youtu.be/AfcJQIyyuUY) | Bare-metal Cortex-M4F runtime, written from the reset vector up | On the physical board |
 | **[RADAR-Telepresence-Robot](https://github.com/yusufdxb/RADAR-Telepresence-Robot)** | Medical telepresence robot with live video and SpO₂ and heart-rate monitoring | Hardware prototype |
 | **[TicTacToe-3link-robot](https://github.com/yusufdxb/TicTacToe-3link-robot)** | 3-DOF arm drawing X's and O's with closed-form IK against a Minimax AI | |
 | **[EcoSort-bin](https://github.com/yusufdxb/EcoSort-bin)** | Arduino sensor fusion (weight, color, IR, ultrasonic) that sorts waste | |
 
-## Tech stack
+## Tools
 
-<p align="center">
-  <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white" />
-  <img src="https://img.shields.io/badge/ROS_2-22314E?style=for-the-badge&logo=ros&logoColor=white" />
-  <img src="https://img.shields.io/badge/Isaac_Lab-76B900?style=for-the-badge&logo=nvidia&logoColor=white" />
-  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" />
-  <img src="https://img.shields.io/badge/ONNX-005CED?style=for-the-badge&logo=onnx&logoColor=white" />
-  <img src="https://img.shields.io/badge/TensorRT-76B900?style=for-the-badge&logo=nvidia&logoColor=white" />
-  <img src="https://img.shields.io/badge/CUDA-76B900?style=for-the-badge&logo=nvidia&logoColor=white" />
-  <img src="https://img.shields.io/badge/MuJoCo-1F2937?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" />
-  <img src="https://img.shields.io/badge/Qt-41CD52?style=for-the-badge&logo=qt&logoColor=white" />
-  <img src="https://img.shields.io/badge/Arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white" />
-  <img src="https://img.shields.io/badge/NVIDIA_Jetson-76B900?style=for-the-badge&logo=nvidia&logoColor=white" />
-</p>
+C++, C, Python, Rust · ROS 2, Isaac Lab, MuJoCo · PyTorch, ONNX, TensorRT, CUDA · Cortex-M4F, ESP32, Jetson · Docker, GitHub Actions
 
 Longer project descriptions, status notes and the full technology list are in [docs/PROJECTS.md](docs/PROJECTS.md).
 
