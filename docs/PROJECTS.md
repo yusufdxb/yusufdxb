@@ -28,7 +28,7 @@ The stack can be launched through a systemd unit on the Jetson, and it refuses t
 
 ### go2-phoenix
 
-Links: [repo](https://github.com/yusufdxb/go2-phoenix), [demo](https://youtu.be/eCzeuW2WKgY). Status: Walking on the GO2.
+Links: [repo](https://github.com/yusufdxb/go2-phoenix). Status: Walking on the GO2.
 
 **From 68% to 99% of the commanded distance on the real robot.** Commanded 1.20 m. The original policy walked 0.81 m on average. I measured joint friction on the robot that the simulator lacked, and fine-tuned with friction in training: that policy walked 1.19 m. No arm was fine-tuned without friction, so the trial does not isolate its effect.
 
@@ -44,15 +44,15 @@ In its first walks, before the retrain, it walked with a measured tracking gap: 
 
 Links: repo private, [demo](https://youtu.be/06XPfwwHZ3M). Status: Voice + conversation live on the GO2.
 
-**Ask the GO2 to describe the room and it answers aloud, with every model running on local hardware.**
+**Ask the GO2 to describe the room and it answers aloud: motion and safety run onboard, the vision-language model on a workstation, and the voice in the cloud.**
 
-<sub>Voice-triggered three-view scans took 22.4 to 31.2 s in armed on-robot runs, none with a degraded subsystem. Inference on a workstation GPU, with no API key; the safety layer runs onboard.</sub>
+<sub>Voice-triggered three-view scans that ran to the end took 22.4 to 31.2 s on the robot. Onboard: microphone, wake word, command rules, motion and safety. Workstation: the vision-language model, the conversation and, in later runs, speech recognition. Cloud: the default voice (Edge TTS) and the weather.</sub>
 
-A GO2 you talk to, with speech recognition, the language model and the vision-language model running on local hardware: no API key, no subscription. You say *"Fetch, describe the room."* and the robot turns through a yaw-only scan, sends each view to a local vision-language model, and speaks one grounded line per view through its own speaker, each turn waiting for the previous line to finish. The scene question is asked as closed yes/no prompts rather than open description, because an open "scene" field made the model return empty objects on live frames, and a per-view verification pass re-asks each view's top two objects on the same image and drops any that do not get a clean yes.
+A GO2 you talk to. Speech recognition, the language model and the vision-language model run on the robot or on a workstation, without a cloud model. You say *"Fetch, describe the room."* and the robot turns through a yaw-only scan, sends each view to a local vision-language model, and speaks one grounded line per view through its own speaker, each turn waiting for the previous line to finish. The scene question is asked as closed yes/no prompts rather than open description, because an open "scene" field made the model return empty objects on live frames, and a per-view verification pass re-asks each view's top two objects on the same image and drops any that do not get a clean yes.
 
 It also holds a conversation. Weather, the time, small talk and follow-up questions (no wake word needed for 8 s after a reply) are answered from the robot's speaker, most in under 2.5 s, across on-robot trials on the GO2. A chat reply can never call a tool, so small talk never moves the robot.
 
-The key design choice is what commands motion. A **safety envelope is the only publisher on `/cmd_vel`**: the language layer proposes, the envelope disposes, and a wireless deadman on the remote's L1 gates motion by default. Spoken stop is off by default, because *"did you stop?"* once halted the robot mid-conversation; the handheld remote, a stick takeover and the envelope are the halt paths. Room scans run voice-triggered on the real GO2 with no degraded subsystems.
+The key design choice is what commands motion. A **safety envelope is the only publisher on `/cmd_vel`**: the language layer proposes, the envelope disposes, and a wireless deadman on the remote's L1 gates motion by default. Spoken stop is off by default, because *"did you stop?"* once halted the robot mid-conversation; the handheld remote, a stick takeover and the envelope are the halt paths. Room scans run voice-triggered on the real GO2.
 
 `ROS 2 Humble` `Local VLM + LLM (Ollama)` `Whisper ASR` `ReSpeaker 4-Mic Array` `Safety Envelope` `Jetson Orin NX` `Unitree GO2`
 
@@ -83,7 +83,7 @@ A connected body of work turning a stock quadruped into something that learns, n
 
 The infrastructure under the autonomy: it detects faults on a live robot, issues audited recovery commands, and turns failures into forensic bundles.
 
-- **[helix](https://github.com/yusufdxb/helix)** · [demo](https://youtu.be/PbKXB91-NSY): Runtime fault monitoring for ROS 2: detects a fault, decides by fixed rules, and publishes a stop command. Status: ran on the GO2's Jetson; one of three injected faults was detected there, in about 1.8 s. Nothing subscribed to its stop command, so it has not been shown to stop a robot.
+- **[helix](https://github.com/yusufdxb/helix)**: Runtime fault monitoring for ROS 2: detects a fault, decides by fixed rules, and publishes a stop command. Status: ran on the GO2's Jetson; one of three injected faults was detected there, in about 1.8 s. Nothing subscribed to its stop command, so it has not been shown to stop a robot.
 - **[BlackBoxRS](https://github.com/yusufdxb/BlackBoxRS)**: Flight recorder and post-failure forensics: one command turns a recorded failure into an incident bundle with a timeline, evidence links, and an adoptable prevention rule. Status: turns a robot failure into a full incident report with one command; validated on a real GO2 recording.
 - **[policy-health-monitor](https://github.com/yusufdxb/policy-health-monitor)**: Runtime health monitor for learned policies: reads a policy's internals and the robot's own health signals and arbitrates them into one status with a safe-fallback layer. All C++. Status: 10 of 10 induced faults flagged on a standing GO2 (five frozen policy states, five policies that stopped publishing), no false alarm in 6,001 messages; advisory only.
 - **[LabLink](https://github.com/yusufdxb/lablink)**: Finds lab machines and robots by name instead of by IP: a Rust daemon, CLI and desktop app that pin SSH host-key identity, run health checks, and give every device a GREEN / YELLOW / RED / GRAY status. Robots reached through their onboard computer (the GO2 via its Jetson). Status: 0.4.4 public beta (Linux), in daily use in CARES lab.

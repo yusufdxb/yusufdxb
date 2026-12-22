@@ -29,10 +29,9 @@ I work on physical robots: learned control, embedded real-time systems, and the 
 
 ### go2-phoenix
 
-**From 68% to 99% of the commanded distance on the real robot.** Told to walk 1.20 m, the original policy covered 0.81 m on average. I measured joint friction on the robot that the simulator lacked, and fine-tuned with friction in training: that policy covered 1.19 m. The plan was written two days before the walks and published after them: four walks per policy on one free floor, balanced order, tape-measured, exact permutation p = 0.029. No arm was fine-tuned without friction, so the trial does not isolate its effect. The video shows the original policy.
+**From 68% to 99% of the commanded distance on the real robot.** Told to walk 1.20 m, the original policy covered 0.81 m on average. I measured joint friction on the robot that the simulator lacked, and fine-tuned with friction in training: that policy covered 1.19 m. The plan was written two days before the walks and published after them: four walks per policy on one free floor, balanced order, tape-measured, exact permutation p = 0.029. No arm was fine-tuned without friction, so the trial does not isolate its effect.
 
 [![Repo](https://img.shields.io/badge/GitHub-go2--phoenix-181717?style=flat&logo=github)](https://github.com/yusufdxb/go2-phoenix)
-[![Demo](https://img.shields.io/badge/%E2%96%B6_Demo-YouTube-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtu.be/eCzeuW2WKgY)
 
 ### kestrel-rt
 
@@ -72,7 +71,7 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 
 ### FETCH (GuideDog-X)
 
-**Ask the GO2 to describe the room and it answers aloud, with every model running on local hardware.** Voice-triggered three-view scans took 22.4 to 31.2 s in armed on-robot runs, none with a degraded subsystem. Inference runs on a workstation GPU with no API key, and a safety envelope, the only publisher on `/cmd_vel`, runs onboard.
+**Ask the GO2 to describe the room and it answers aloud: motion and safety run onboard, the vision-language model on a workstation, and the voice in the cloud.** Voice-triggered three-view scans that ran to the end took 22.4 to 31.2 s on the robot. A safety envelope, the only publisher on `/cmd_vel`, runs onboard. The default voice is Edge TTS, an online service; a local voice can replace it.
 
 ![Repo](https://img.shields.io/badge/Repo-private-lightgrey?style=flat&logo=github)
 [![Demo](https://img.shields.io/badge/%E2%96%B6_Demo-YouTube-FF0000?style=flat&logo=youtube&logoColor=white)](https://youtu.be/06XPfwwHZ3M)
@@ -91,7 +90,7 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 
 | Project | What it does | Status |
 |---|---|---|
-| **[helix](https://github.com/yusufdxb/helix)** · [animated demo](https://youtu.be/PbKXB91-NSY) | Detects faults in a ROS 2 graph, decides by fixed rules and requests a stop | Ran on the GO2; stop not connected |
+| **[helix](https://github.com/yusufdxb/helix)** | Detects faults in a ROS 2 graph, decides by fixed rules and requests a stop | Ran on the GO2; stop not connected |
 | **[BlackBoxRS](https://github.com/yusufdxb/BlackBoxRS)** | One-command incident bundle from a recorded robot failure | Validated on GO2 recording |
 | **[LabLink](https://github.com/yusufdxb/lablink)** | Finds lab machines and robots by name, with pinned SSH host-key identity | Linux beta, daily use |
 
