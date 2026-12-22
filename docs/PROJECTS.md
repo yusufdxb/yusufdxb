@@ -30,7 +30,7 @@ The stack can be launched through a systemd unit on the Jetson, and it refuses t
 
 Links: [repo](https://github.com/yusufdxb/go2-phoenix), [demo](https://youtu.be/eCzeuW2WKgY). Status: Walking on the GO2.
 
-**Walking error cut from 32% to under 1% on the real robot.** Commanded 1.20 m. The original policy walked 0.81 m on average. After I measured the joint friction the simulator was missing and retrained with it, the robot walked 1.19 m.
+**From 68% to 99% of the commanded distance on the real robot.** Commanded 1.20 m. The original policy walked 0.81 m on average. I measured joint friction on the robot that the simulator lacked, and fine-tuned with friction in training: that policy walked 1.19 m. No arm was fine-tuned without friction, so the trial does not isolate its effect.
 
 <sub>On-robot trial; the plan was written two days before the walks and published after them. Four walks per policy on one free floor, balanced order, tape-measured. Exact permutation p = 0.029. A second retrain with broad friction randomization averaged 1.24 m.</sub>
 
@@ -71,7 +71,7 @@ A guide dog has to be summonable. If the handler puts the harness down, sits on 
 A connected body of work turning a stock quadruped into something that learns, navigates, and recovers on its own.
 
 - **[come-here](https://github.com/yusufdxb/go2-come-here)**: Hears "come here," localizes the voice, turns, finds the person, and walks to them. Audio-visual approach in one loop. Status: wake phrase to seated at the caller in about 12.8 s, fully onboard.
-- **[go2-phoenix](https://github.com/yusufdxb/go2-phoenix)**: Sim-to-real locomotion with an ONNX parity gate: an Isaac Lab policy deployed through the gate and a ROS 2 safety layer. Status: walking error cut from 32% to under 1% on the real robot.
+- **[go2-phoenix](https://github.com/yusufdxb/go2-phoenix)**: Sim-to-real locomotion with an ONNX parity gate: an Isaac Lab policy deployed through the gate and a ROS 2 safety layer. Status: distance walked rose from 68% to 99% of the command, four walks per policy.
 - **[riskgraph-go2](https://github.com/yusufdxb/riskgraph-go2)**: Persistent route-risk memory: the robot remembers where things went wrong and scores safer paths through an explainable Nav2 overlay. Status: offline route-risk scoring, unit-tested.
 - **[go2-semantic-nav](https://github.com/yusufdxb/go2-semantic-nav)**: Open-vocab 3D semantic scene graph feeding a language-grounded Nav2 overlay, targeting a Jetson. Status: 68 ms end-to-end pipeline on a workstation GPU.
 - **[go2-audio](https://github.com/yusufdxb/go2-audio)**: Real microphone audio off a GO2 over WebRTC, because the DDS `/audiosender` topic is broken.
