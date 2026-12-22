@@ -88,7 +88,7 @@ The thesis also covers guiding a low-vision handler to a destination under a saf
 
 | Project | What it does | Status |
 |---|---|---|
-| **[helix](https://github.com/yusufdxb/helix)** · [demo](https://youtu.be/PbKXB91-NSY) | Sense, diagnose, recover, explain: fault handling for a live ROS 2 graph | Injected fault, live GO2 |
+| **[helix](https://github.com/yusufdxb/helix)** · [demo](https://youtu.be/PbKXB91-NSY) | Detects faults in a ROS 2 graph, decides by fixed rules and requests a stop | Ran on the GO2; stop not connected |
 | **[BlackBoxRS](https://github.com/yusufdxb/BlackBoxRS)** | One-command incident bundle from a recorded robot failure | Validated on GO2 recording |
 | **[policy-health-monitor](https://github.com/yusufdxb/policy-health-monitor)** | C++ health monitor that reads a learned policy's internals | Onboard the GO2, advisory |
 | **[LabLink](https://github.com/yusufdxb/lablink)** | Finds lab machines and robots by name, with pinned SSH host-key identity | Linux beta, daily use |
