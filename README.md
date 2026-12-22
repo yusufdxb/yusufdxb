@@ -57,7 +57,7 @@ I work on physical robots: learned control, embedded real-time systems, and the 
 
 My M.S. thesis builds MOSAIC GROOT for the GO2 and asks: when a robot keeps the repairs a language model makes to its behavior tree, does it improve with deployment, or does it degrade what already worked? A behavior tree selects and sequences every skill. A language model repairs the tree from the failure trace when a mission fails.
 
-In simulation, it solves 3x more unseen layouts than the LLM planner it replaces: 41 of 60 sealed layouts, against 13 for MOSAIC and 4 for the starting tree. 6 of 6 learning runs improved (3 to 16-40 of 100), MOSAIC 2 of 100. An early build of the tree executed sit, stand, walk forward and stop on the GO2. Later builds have been evaluated in simulation.
+In a 2-D simulation it solved 41 of 60 sealed, unseen layouts without calling a language model at run time, against 13 for the planner it replaces (MOSAIC) and 4 for the starting tree. This is not a like-for-like comparison of architectures: a large model wrote the repairs, which account for all of the gain, while the planner ran on a small local model. 6 of 6 learning runs improved (3 to 16-40 of 100), MOSAIC 2 of 100. An early build of the tree executed sit, stand, walk forward and stop on the GO2. Later builds have been evaluated in simulation.
 
 The thesis also covers guiding a low-vision handler to a destination under a safety envelope that alone commands motion; [GO2-seeing-eye-dog](https://github.com/yusufdxb/GO2-seeing-eye-dog) implements its voice-recall half, validated by unit tests on a workstation.
 
